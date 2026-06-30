@@ -1,19 +1,61 @@
-import { Button } from "@/components/ui/button"
+import Link from "next/link";
+import { PublicNav } from "@/components/sidebar-nav";
+import { getSkills } from "@/services/skill";
 
-export default function Page() {
+export default async function HomePage() {
+  let skills: { id: number; name: string; category: string }[] = [];
+  try {
+    skills = await getSkills();
+  } catch {
+    skills = [];
+  }
+
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
+    <div>
+      <PublicNav />
+
+      <div className="main-content">
+        <h1 className="page-title">Welcome to SkillSwap</h1>
+
+        <div className="box">
+          <p>
+            Teach what you know and learn what you want. Example: swap Guitar
+            for Python, Yoga for Photography.
+          </p>
+          <p style={{ marginTop: "12px" }}>
+            <Link href="/auth/register">Register</Link>
+            {" | "}
+            <Link href="/auth/login">Login</Link>
+          </p>
         </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
+
+        <h2 className="page-title" style={{ fontSize: "20px" }}>
+          Skills List
+        </h2>
+
+        {skills.length === 0 ? (
+          <div className="box">
+            <p>No skills yet. Start the API and run seed_data.py</p>
+          </div>
+        ) : (
+          <table className="simple-table">
+            <thead>
+              <tr>
+                <th>Skill Name</th>
+                <th>Category</th>
+              </tr>
+            </thead>
+            <tbody>
+              {skills.map((skill) => (
+                <tr key={skill.id}>
+                  <td>{skill.name}</td>
+                  <td>{skill.category}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
       </div>
     </div>
-  )
+  );
 }
