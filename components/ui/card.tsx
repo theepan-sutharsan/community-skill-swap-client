@@ -109,7 +109,6 @@ type CardProps = {
   children: ReactNode;
 };
 
-/* Simple box - easy to understand for beginners */
 export function Card({ title, children }: CardProps) {
   return (
     <div className="box">
