@@ -12,7 +12,13 @@ export function SwapRequestForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const receiverId = searchParams.get("receiver") || "";
-  const [message, setMessage] = useState("");
+  const receiverName = searchParams.get("name") || "";
+  const skillName = searchParams.get("skill") || "";
+  const [message, setMessage] = useState(
+    skillName
+      ? `Hi! I'm interested in your ${skillName} offering.`
+      : ""
+  );
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -38,7 +44,11 @@ export function SwapRequestForm() {
     <div>
       <h1 className="page-title">Send Swap Request</h1>
       <Card>
-        <p>Sending to member ID: {receiverId}</p>
+        <p>
+          Sending swap request to{" "}
+          <strong>{receiverName || `member #${receiverId}`}</strong>
+          {skillName ? ` for their ${skillName} skill` : ""}
+        </p>
         <form onSubmit={handleSubmit}>
           <Textarea label="Message (optional)" value={message} onChange={(e) => setMessage(e.target.value)} />
           <Button type="submit" disabled={loading}>{loading ? "Sending..." : "Send"}</Button>

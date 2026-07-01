@@ -40,10 +40,10 @@ export default function LoginPage() {
   return (
     <GuestGuard>
       <PublicNav />
-      <div className="main-content">
+      <div className="main-content auth-page">
         <h1 className="page-title">Login</h1>
 
-        <div className="box" style={{ maxWidth: "400px" }}>
+        <div className="box">
           <form onSubmit={handleSubmit}>
             <Input
               label="Email"

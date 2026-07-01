@@ -49,6 +49,27 @@ export function DashboardView() {
         )}
       </Card>
 
+      <Card title="Community Skills — Browse & Swap">
+        {data.community_skills_offered.length === 0 ? (
+          <p>No other members have posted skills yet.</p>
+        ) : (
+          <ul>
+            {data.community_skills_offered.map((s) => (
+              <li key={s.id} style={{ marginBottom: 8 }}>
+                <Link
+                  href={`/member/swap-requests/new?receiver=${s.user_id}&name=${encodeURIComponent(s.user_name ?? "")}&skill=${encodeURIComponent(s.skill_name ?? "")}`}
+                >
+                  {s.skill_name} ({s.level})
+                </Link>
+                {" "}
+                — offered by {s.user_name}
+                {s.user_location ? ` · ${s.user_location}` : ""}
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
+
       <Card title="Requests I Sent">
         {data.requests_sent.length === 0 ? (
           <p>No requests sent.</p>

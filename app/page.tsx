@@ -19,8 +19,7 @@ export default async function HomePage() {
 
         <div className="box">
           <p>
-            Teach what you know and learn what you want. Example: swap Guitar
-            for Python, Yoga for Photography.
+            Teach what you know and learn what you want.
           </p>
           <p style={{ marginTop: "12px" }}>
             <Link href="/auth/register">Register</Link>
@@ -35,7 +34,7 @@ export default async function HomePage() {
 
         {skills.length === 0 ? (
           <div className="box">
-            <p>No skills yet. Start the API and run seed_data.py</p>
+            <p>No skills yet.</p>
           </div>
         ) : (
           <table className="simple-table">
