@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
@@ -100,4 +101,21 @@ export {
   CardAction,
   CardDescription,
   CardContent,
+=======
+import { ReactNode } from "react";
+
+type CardProps = {
+  title?: string;
+  children: ReactNode;
+};
+
+/* Simple box - easy to understand for beginners */
+export function Card({ title, children }: CardProps) {
+  return (
+    <div className="box">
+      {title && <h2>{title}</h2>}
+      {children}
+    </div>
+  );
+>>>>>>> 5a61a2b54a4da2126b67b8dbcd6eb360f34cc5a1
 }

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
@@ -17,3 +18,32 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
 }
 
 export { Input }
+=======
+import { InputHTMLAttributes } from "react";
+
+type InputProps = InputHTMLAttributes<HTMLInputElement> & {
+  label?: string;
+};
+
+export function Input({ label, style, ...props }: InputProps) {
+  return (
+    <div style={{ marginBottom: "12px" }}>
+      {label && (
+        <label style={{ display: "block", marginBottom: "4px", fontWeight: "bold" }}>
+          {label}
+        </label>
+      )}
+      <input
+        style={{
+          width: "100%",
+          padding: "8px",
+          border: "1px solid #ccc",
+          fontSize: "16px",
+          ...style,
+        }}
+        {...props}
+      />
+    </div>
+  );
+}
+>>>>>>> 5a61a2b54a4da2126b67b8dbcd6eb360f34cc5a1
