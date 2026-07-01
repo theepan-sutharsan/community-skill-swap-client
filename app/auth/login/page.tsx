@@ -40,7 +40,7 @@ export default function LoginPage() {
   return (
     <GuestGuard>
       <PublicNav />
-      <div className="main-content">
+      <div className="main-content ">
         <h1 className="page-title">Login</h1>
 
         <div className="box" style={{ maxWidth: "400px" }}>

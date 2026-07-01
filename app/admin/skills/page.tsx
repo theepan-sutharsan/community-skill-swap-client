@@ -72,7 +72,6 @@ export default function AdminSkillsPage() {
         <Link href="/admin/skills/new"><Button>Add Skill</Button></Link>
 
         <p style={{ marginTop: "12px", color: "#666" }}>
-          CSV format: name,category (see api/sample_skills.csv)
         </p>
       </div>
 
