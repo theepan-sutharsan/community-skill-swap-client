@@ -6,4 +6,6 @@ export type UserSkill = {
   type: "offered" | "wanted";
   level: "beginner" | "intermediate" | "expert";
   created_at?: string;
+  user_name?: string;
+  user_location?: string | null;
 };

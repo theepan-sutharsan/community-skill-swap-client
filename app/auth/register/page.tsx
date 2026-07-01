@@ -36,10 +36,10 @@ export default function RegisterPage() {
   return (
     <GuestGuard>
       <PublicNav />
-      <div className="main-content">
+      <div className="main-content auth-page">
         <h1 className="page-title">Register</h1>
 
-        <div className="box" style={{ maxWidth: "400px" }}>
+        <div className="box">
           <form onSubmit={handleSubmit}>
             <Input label="Full Name" value={name} onChange={(e) => setName(e.target.value)} required />
             <Input label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
